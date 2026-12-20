@@ -1,0 +1,9 @@
+model,features,threshold,roc_auc,f1_potable,unsafe_recall,potable_recall
+RF,all_9_sensors,0.5,0.686,0.459,0.884,0.352
+RF,all_9_sensors,0.35,0.686,0.58,0.493,0.732
+HGB,all_9_sensors,0.5,0.666,0.475,0.828,0.395
+HGB,all_9_sensors,0.35,0.666,0.555,0.622,0.611
+RF,low_cost_3_sensors,0.5,0.525,0.319,0.76,0.261
+RF,low_cost_3_sensors,0.35,0.525,0.48,0.449,0.587
+HGB,low_cost_3_sensors,0.5,0.517,0.308,0.772,0.247
+HGB,low_cost_3_sensors,0.35,0.517,0.464,0.47,0.552

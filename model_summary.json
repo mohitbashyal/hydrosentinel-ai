@@ -1,0 +1,10 @@
+{
+  "rows": 3276,
+  "threshold_0_50_confusion": {
+    "tn_unsafe_ok": 1767,
+    "fp_false_safe": 231,
+    "fn_missed_safe": 828,
+    "tp_safe_ok": 450
+  },
+  "note": "tn=unsafe correctly flagged as unsafe; fp=unsafe mistakenly called safe (highest public-health risk)"
+}

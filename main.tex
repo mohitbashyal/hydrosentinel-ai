@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{HydroSentinel AI: Sensor-Ablation and Safety-Gated Water-Quality Triage Under Resource Constraints}
+\author{Mohit Bashyal (NEB Class 12, Nepal)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate lightweight tree-based classifiers for drinking-water triage under 5-fold stratified cross-validation on \texttt{water\_potability.csv} ($n=3{,}276$). Random Forest on all 9 features reaches 0.686 ROC-AUC and 0.884 unsafe recall at threshold 0.50 ($\text{TN}=1{,}767$, $\text{FP}=231$, $\text{FN}=828$, $\text{TP}=450$), led by \texttt{ph} (0.1329), \texttt{Sulfate} (0.1326), and \texttt{Hardness} (0.1198). Restricting to a 3-sensor kit drops ROC-AUC to 0.525, and lowering the threshold to 0.35 cuts unsafe recall to 0.493.
+\end{abstract}
+
+\section{Results \& Visual Diagnostics}
+\begin{table}[h]
+\centering
+\caption{5-fold stratified CV ablation across feature sets and thresholds.}
+\begin{tabular}{llrrrrr}
+\hline
+Model & Features & Thr & ROC-AUC & F1 & Unsafe Rec. & Potable Rec. \\
+\hline
+RF & all\_9\_sensors & 0.50 & 0.686 & 0.459 & 0.884 & 0.352 \\
+RF & all\_9\_sensors & 0.35 & 0.686 & 0.580 & 0.493 & 0.732 \\
+HGB & all\_9\_sensors & 0.50 & 0.666 & 0.475 & 0.828 & 0.395 \\
+HGB & all\_9\_sensors & 0.35 & 0.666 & 0.555 & 0.622 & 0.611 \\
+RF & low\_cost\_3\_sensors & 0.50 & 0.525 & 0.319 & 0.760 & 0.261 \\
+RF & low\_cost\_3\_sensors & 0.35 & 0.525 & 0.480 & 0.449 & 0.587 \\
+HGB & low\_cost\_3\_sensors & 0.50 & 0.517 & 0.308 & 0.772 & 0.247 \\
+HGB & low\_cost\_3\_sensors & 0.35 & 0.517 & 0.464 & 0.470 & 0.552 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/confusion_matrix_050.png}
+\caption{5-fold out-of-fold confusion matrix at threshold 0.50.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/rf_feature_importance.png}
+\caption{Fold-0 Random Forest Gini feature importances.}
+\end{figure}
+
+\section{Limitations \& Safety Gate}
+Missingness in \texttt{Sulfate} (781 rows) and \texttt{ph} (491 rows) limits single-dataset generalization. Future work should pair this baseline with Nepal NDWQS validation and a two-stage lab-referral gate.
+
+\end{document}
